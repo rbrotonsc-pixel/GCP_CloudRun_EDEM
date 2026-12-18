@@ -25,9 +25,9 @@ SELECT
   order_date,
   country,
   product,
-  0 AS orders,    -- TODO: number of different orders
-  0 AS units,     -- TODO: total units sold
-  0 AS revenue    -- TODO: quantity x price, summed, 2 decimals
+  COUNT(DISTINCT order_id) AS orders,
+  SUM(quantity) AS units,
+  ROUND(SUM(quantity * unit_price), 2) AS revenue
 FROM `orders_raw`
 WHERE country IN UNNEST(@countries)  -- only the countries of this task
 GROUP BY order_date, country, product

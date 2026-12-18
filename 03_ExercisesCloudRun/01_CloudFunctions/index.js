@@ -6,7 +6,8 @@ const functions = require('@google-cloud/functions-framework');
 const quotes = [
   "Cada error que depuras hoy es una lección que ya no tendrás que aprender mañana.",
   "No tienes que saberlo todo para empezar; tienes que empezar para llegar a saberlo.",
-  "Los grandes sistemas se construyen con pequeños despliegues, uno tras otro."
+  "Los grandes sistemas se construyen con pequeños despliegues, uno tras otro.",
+  "El software es como el vino: mejora con la edad, pero solo si lo cuidas."
 ];
 
 // HTTP function named 'randomQuote' (this is the entry point / --function).

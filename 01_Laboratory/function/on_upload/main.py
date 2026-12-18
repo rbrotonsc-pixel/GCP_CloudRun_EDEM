@@ -35,13 +35,29 @@ def clean_row(row: dict) -> dict | None:
          instead of crashing the whole file.
     ------------------------------------------------------------------
     """
+    try:
+        quantity = int(row["quantity"])
+        unit_price = float(row["unit_price"])
+    except (TypeError, ValueError):
+        return None
+
+    product = (row["product"] or "").strip()
+    country = (row["country"] or "").strip().upper()
+
+    if not product:
+        return None
+    if quantity <= 0 or unit_price <= 0:
+        return None
+    if len(country) != 2 or not country.isalpha():
+        return None
+
     return {
         "order_id": row["order_id"],
         "order_date": row["order_date"],
-        "country": row["country"],
-        "product": row["product"],
-        "quantity": int(row["quantity"]),
-        "unit_price": float(row["unit_price"]),
+        "country": country,
+        "product": product,
+        "quantity": quantity,
+        "unit_price": unit_price,
     }
 
 

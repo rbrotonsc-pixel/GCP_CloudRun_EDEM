@@ -14,23 +14,35 @@ import functions_framework
 
 
 def clean_row(row: dict) -> dict | None:
-    """Return a clean row, or None to drop it.
+    """Return a clean row ready for BigQuery, or None to drop it."""
+    # 1. Descartar si product viene vacío, nulo o solo con espacios
+    product = str(row.get("product") or "").strip()
+    if not product:
+        return None
 
-    ------------------------------------------------------------------
-    TODO: replace this function with YOUR clean_row() from Challenge 1
-    (01_Laboratory/function/on_upload/main.py).
+    # 3. Normalizar country y exigir exactamente 2 letras (código ISO)
+    country = str(row.get("country") or "").strip().upper()
+    if len(country) != 2 or not (country.isalpha() and country.isascii()):
+        return None
 
-    Right now it only converts types: it does NOT apply the 4 rules,
-    and a number like "abc" makes it crash.
-    ------------------------------------------------------------------
-    """
+    # 4. Convertir números sin detener todo el archivo si hay texto o nulos
+    try:
+        quantity = int(row.get("quantity"))
+        unit_price = float(row.get("unit_price"))
+    except (ValueError, TypeError):
+        return None
+
+    # 2. Descartar cantidades o precios menores o iguales a 0
+    if quantity <= 0 or unit_price <= 0:
+        return None
+
     return {
-        "order_id": row["order_id"],
-        "order_date": row["order_date"],
-        "country": row["country"],
-        "product": row["product"],
-        "quantity": int(row["quantity"]),
-        "unit_price": float(row["unit_price"]),
+        "order_id": row.get("order_id"),
+        "order_date": row.get("order_date"),
+        "country": country,
+        "product": product,
+        "quantity": quantity,
+        "unit_price": unit_price,
     }
 
 
